@@ -129,3 +129,198 @@
   color: #6f665d;
   font-size: 11px;
 }
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 5px;
+  text-align: center;
+  font-size: 0.85em;
+  font-family: ui-monospace, monospace;
+  color: #f1d4b3;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+}
+
+/* ---- Vision overlay ---------------------------------------------------- */
+.vision-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+/* cinematic letterbox bars */
+.vision-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10vh;
+  background: #000;
+  will-change: transform;
+}
+.vision-bar--top {
+  top: 0;
+  transform-origin: top;
+}
+.vision-bar--bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+/* "hold E to touch" prompt */
+.vision-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #f1d4b3;
+  background: rgba(10, 9, 14, 0.55);
+  border: 1px solid rgba(224, 123, 57, 0.4);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  animation: vision-fade-in 0.25s ease;
+}
+
+/* radial hold-progress ring */
+.vision-hold {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.vision-hold__ring {
+  transform: rotate(-90deg);
+}
+.vision-hold__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 5;
+}
+.vision-hold__fill {
+  fill: none;
+  stroke: #f1d4b3;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(241, 212, 179, 0.8));
+}
+.vision-hold__label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #cdbfb0;
+}
+
+/* faint caption naming whose future this is */
+.vision-caption {
+  position: absolute;
+  left: 50%;
+  top: 13vh;
+  transform: translateX(-50%);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #dfe6ff;
+  text-shadow: 0 0 12px rgba(120, 160, 255, 0.6);
+  pointer-events: none;
+}
+
+/* the three orbiting options */
+.vision-shard-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.vision-option {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 132px;
+  padding: 10px 12px 12px;
+  color: #eef1f8;
+  background: rgba(8, 10, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  animation: vision-fade-in 0.4s ease;
+}
+.vision-option:hover {
+  background: rgba(20, 24, 40, 0.85);
+}
+.vision-option__key {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+.vision-option__label {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.vision-option__sub {
+  font-size: 11px;
+  text-align: center;
+  color: #aab2c5;
+  max-width: 120px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.vision-option:hover .vision-option__sub {
+  opacity: 1;
+}
+
+.vision-option--release {
+  border-color: rgba(111, 208, 196, 0.6);
+}
+.vision-option--release:hover {
+  box-shadow: 0 0 18px rgba(111, 208, 196, 0.35);
+}
+.vision-option--witness {
+  border-color: rgba(242, 193, 78, 0.6);
+}
+.vision-option--witness:hover {
+  box-shadow: 0 0 18px rgba(242, 193, 78, 0.35);
+}
+.vision-option--take {
+  border-color: rgba(226, 58, 58, 0.6);
+}
+.vision-option--take:hover {
+  box-shadow: 0 0 18px rgba(226, 58, 58, 0.4);
+}
+
+@keyframes vision-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

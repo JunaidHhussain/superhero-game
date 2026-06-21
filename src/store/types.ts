@@ -1,6 +1,7 @@
 // Core domain types for Stolen Tomorrow.
 // These describe the data the whole game hangs off of: the player, the
-// world-state meters, the powers (stolen futures), and the Ledger.
+// world-state meters, the powers (stolen futures), the Ledger, and the
+// runtime state of the Vision interaction.
 
 export interface Vec3 {
   x: number;
@@ -69,4 +70,34 @@ export interface WorldState {
   alignment: number;
   /** Arbitrary keyed consequences the world reacts to. */
   consequences: Record<string, boolean | number | string>;
+}
+
+// --- The Vision interaction ----------------------------------------------
+
+/**
+ * idle      → exploring
+ * holding   → holding E on an in-range NPC, hold-progress filling
+ * active    → vision is up; shader ramped, future playing, choices available
+ * resolving → a choice was made; shader ramping back down
+ */
+export type VisionPhase = 'idle' | 'holding' | 'active' | 'resolving';
+
+export type VisionChoice = 'release' | 'witness' | 'take';
+
+export interface VisionRuntime {
+  phase: VisionPhase;
+  /** NPC currently being touched (set when a hold begins). */
+  targetNpcId: string | null;
+  /** NPC within touch range right now (drives the prompt + eye glow). */
+  inRangeNpcId: string | null;
+  /** 0..1, engine-driven, fills over HOLD_DURATION. */
+  holdProgress: number;
+  /** 0..1, engine-driven shader strength + time-slow amount. */
+  intensity: number;
+  /** 0..1, engine-driven progress through the future cinematic. */
+  cinematicProgress: number;
+  /** True once the shard has materialized and choices can be picked. */
+  optionsVisible: boolean;
+  /** The choice the player made this vision (null until chosen). */
+  choice: VisionChoice | null;
 }
