@@ -1,0 +1,131 @@
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.game-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Debug overlay (Phase 0 only) -------------------------------------- */
+.debug-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 250px;
+  padding: 14px 16px;
+  background: rgba(10, 9, 14, 0.72);
+  border: 1px solid rgba(224, 123, 57, 0.35);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  pointer-events: auto;
+}
+
+.debug-overlay__title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f1d4b3;
+}
+
+.debug-overlay__phase {
+  margin-bottom: 12px;
+  color: #9a8f86;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.debug-overlay__stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.debug-overlay__stats dt {
+  color: #8c8379;
+}
+
+.debug-overlay__stats dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #e8e6e3;
+}
+
+.debug-overlay__powers {
+  display: block;
+  margin-top: 2px;
+  color: #e07b39;
+  font-size: 11px;
+}
+
+.debug-overlay__meters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 72px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter__label {
+  color: #8c8379;
+}
+
+.meter__track {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e07b39, #f1d4b3);
+}
+
+.meter__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #e8e6e3;
+}
+
+.debug-overlay__buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.debug-overlay__buttons button {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: #f1d4b3;
+  background: rgba(224, 123, 57, 0.16);
+  border: 1px solid rgba(224, 123, 57, 0.5);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.debug-overlay__buttons button:hover {
+  background: rgba(224, 123, 57, 0.32);
+}
+
+.debug-overlay__hint {
+  color: #6f665d;
+  font-size: 11px;
+}
